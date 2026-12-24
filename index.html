@@ -4,340 +4,162 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>예수내구주교회 | CHURCH OF JESUS, MY LORD AND SAVIOR</title>
-  <meta name="description" content="예수내구주교회(CHURCH OF JESUS, MY LORD AND SAVIOR) - 예배 및 모임 안내, 교회소개, 설교영상, 주보, 헌금계좌, 오시는 길 안내" />
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #0d1117;
+      color: #ffffff;
+      font-family: "Pretendard", "Noto Sans KR", sans-serif;
+    }
+
+    /* 첫 화면: 전체화면 이미지 */
+    .landing-hero {
+      position: relative;
+      min-height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 36px 20px 56px;
+    }
+
+    .landing-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+    }
+
+    .landing-scrim {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.08) 0%,
+        rgba(0, 0, 0, 0.25) 60%,
+        rgba(0, 0, 0, 0.72) 100%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* 스크롤 유도 힌트 */
+    .scroll-hint {
+      position: relative;
+      z-index: 2;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.88);
+      background: rgba(0, 0, 0, 0.45);
+      padding: 10px 18px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      transition: opacity 0.35s ease;
+    }
+    .scroll-hint.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* 스크롤 시 등장하는 안내 영역 */
+    .landing-cta-section {
+      position: relative;
+      z-index: 2;
+      min-height: 45vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 48px 20px 80px;
+      text-align: center;
+    }
+
+    .enter-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 34px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #131e2e;
+      font-size: 1.08rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(24px);
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.45s ease, background 0.2s ease;
+    }
+
+    .enter-btn.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .enter-btn:hover {
+      background: #f3efe9;
+    }
+  </style>
 </head>
-<body id="top">
-  <a class="skip-link" href="#about">본문으로 바로가기</a>
+<body>
+  <img
+    src="./INTRO%20JESUS.png"
+    alt="예수내구주교회 인트로 이미지"
+    class="landing-bg"
+  />
+  <div class="landing-scrim" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="예수내구주교회 홈">
-        <img
-          src="./예수내구주%20로고.png"
-          alt="예수내구주교회 로고"
-          class="brand-logo"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
-        />
-        <span class="brand-fallback" style="display:none;">+</span>
-        <span class="brand-text">
-          <strong>예수내구주교회</strong>
-          <small>CHURCH OF JESUS, MY LORD AND SAVIOR</small>
-        </span>
-      </a>
+  <section class="landing-hero" aria-label="인트로 화면">
+    <div id="scrollHint" class="scroll-hint">아래로 스크롤해 주세요 ↓</div>
+  </section>
 
-      <nav class="nav" aria-label="주요 메뉴">
-        <a href="#about">교회소개</a>
-        <a href="#worship">예배안내</a>
-        <a href="#sermons">설교영상</a>
-        <a href="#bulletin">주보·공지</a>
-        <a href="#offering">헌금·섬김</a>
-        <a href="#directions">오시는길</a>
-      </nav>
+  <section id="enterSection" class="landing-cta-section" aria-label="홈페이지 입장">
+    <a id="enterBtn" class="enter-btn" href="./home.html">
+      예수내구주교회 안내
+    </a>
+  </section>
 
-      <a class="tel-pill" href="tel:0506-901-1111">0506-901-1111</a>
-    </div>
-  </header>
+  <script>
+    (function () {
+      const btn = document.getElementById("enterBtn");
+      const hint = document.getElementById("scrollHint");
+      const section = document.getElementById("enterSection");
 
-  <main>
-    <!-- 히어로 -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <p class="hero-en">CHURCH OF JESUS, MY LORD AND SAVIOR</p>
-          <h1>예수내구주교회</h1>
-          <p class="hero-sub">
-            예수를 나의 구주로 고백하고, 하나님의 영원한 의도에 참여하는 교회입니다.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#worship">예배안내 보기</a>
-            <a class="btn btn-outline" href="https://www.youtube.com/@cubbypark" target="_blank" rel="noopener noreferrer">유튜브 설교 보기</a>
-            <a class="btn btn-ghost" href="#directions">오시는길 안내</a>
-          </div>
-        </div>
-        <aside class="hero-card" aria-label="교회 기본 정보">
-          <dl>
-            <div>
-              <dt>위치 (도로명)</dt>
-              <dd>경기 수원시 영통구 대학로 47 806호 (우 16225)</dd>
-            </div>
-            <div>
-              <dt>위치 (지번)</dt>
-              <dd>경기 수원시 영통구 이의동 1257</dd>
-            </div>
-            <div>
-              <dt>대표전화</dt>
-              <dd><a href="tel:0506-901-1111">0506-901-1111</a></dd>
-            </div>
-          </dl>
-        </aside>
-      </div>
-    </section>
+      function updateByScroll() {
+        const scrolled = window.scrollY > 120;
+        if (hint) {
+          hint.classList.toggle("hidden", scrolled);
+        }
+      }
 
-    <!-- 교회소개 -->
-    <section id="about" class="section" aria-labelledby="about-heading">
-      <div class="container">
-        <p class="eyebrow">ABOUT US</p>
-        <h2 id="about-heading">교회소개</h2>
+      window.addEventListener("scroll", updateByScroll, { passive: true });
+      updateByScroll();
 
-        <div class="vision-box">
-          <span class="badge">우리의 비전</span>
-          <h3>“예수를 나의 구주로 고백하고, 하나님의 영원한 의도에 참여하는 교회”</h3>
-          <p class="confession">“예수, 내 구주.”</p>
-          <p>
-            이 짧은 신앙고백이 예수내구주교회의 시작이며, 우리가 지켜가고자 하는 신앙의 본질입니다.
-            우리는 하나님께서 아들을 만유의 후사로 세우시고, 아들로써 마귀를 없이하시며, 인류를 죄에서 구원하시는 영원한 뜻을 이루신다는 것을 믿습니다.
-            예수 그리스도는 아버지의 뜻에 순종하여 자신을 드리셨고, 하나님 아버지께 영광을 돌리셨습니다.
-          </p>
-          <p>
-            우리도 그 예수를 본받아 구원받은 것에 감사하며, 우리의 삶을 하나님께 드리고자 합니다.
-            교회의 크기보다 한 영혼의 가치를 소중히 여기며, 예수 그리스도를 머리로 모시는 생명 있는 교회를 세워가고자 합니다.
-          </p>
-        </div>
-
-        <h3 class="sub-heading">우리의 핵심가치</h3>
-        <div class="values-grid">
-          <article class="value-card">
-            <span class="value-num">01</span>
-            <h4>오직 예수 그리스도</h4>
-            <p>교회는 어느 개인의 소유도 아닌, 하나님이 자신의 피로 사신 하나님의 것입니다. 우리는 예수를 교회의 머리로 모시며 그분의 말씀과 뜻을 따릅니다. (행20:28, 엡1:22~23)</p>
-          </article>
-          <article class="value-card">
-            <span class="value-num">02</span>
-            <h4>하나님의 의도를 아는 신앙</h4>
-            <p>성경을 통해 하나님의 영원한 뜻을 발견하고, 나의 필요와 소원을 넘어 하나님이 원하시는 것을 구하며 살아갑니다. (히1:2, 요6:38)</p>
-          </article>
-          <article class="value-card">
-            <span class="value-num">03</span>
-            <h4>하나님께 영광을 돌리는 예배</h4>
-            <p>예배는 하나님께 영광을 돌리는 거룩한 일입니다. 우리는 주일의 예배뿐 아니라 일상에서도 우리 자신을 하나님께 드리는 예배자가 되고자 합니다. (롬12:1, 엡1:12)</p>
-          </article>
-          <article class="value-card">
-            <span class="value-num">04</span>
-            <h4>말씀과 성령으로 살아가는 신앙</h4>
-            <p>성경을 신앙의 토대로 삼고 기도하며, 성령의 인도하심을 따라 진리와 거짓을 분별하고 믿음으로 살아갑니다. (요16:13, 엡6:10~18)</p>
-          </article>
-          <article class="value-card">
-            <span class="value-num">05</span>
-            <h4>한 영혼을 귀히 여기는 공동체</h4>
-            <p>예수께서 보배로운 피로 사신 한 사람 한 사람을 존귀하게 여기며, 서로 사랑하고 격려하며 함께 믿음의 길을 걸어갑니다. (벧전1:18~19, 히10:24~25)</p>
-          </article>
-          <article class="value-card">
-            <span class="value-num">06</span>
-            <h4>복음을 전하고 교회를 세우는 사명</h4>
-            <p>지역과 나라, 언어와 세대의 경계를 넘어 예수 그리스도의 복음을 전하며, 함께 하나님의 뜻을 이루는 교회들과 기쁨으로 동역합니다. (마28:19~20, 행1:8)</p>
-          </article>
-        </div>
-
-        <p class="closing-word">
-          예수는 나의 구주이십니다. 우리의 삶과 교회가 하나님의 영광을 위하여 존재하기를 소망합니다.
-        </p>
-      </div>
-    </section>
-
-    <!-- 예배 및 모임 안내 (비고 삭제) -->
-    <section id="worship" class="section section-alt" aria-labelledby="worship-heading">
-      <div class="container">
-        <p class="eyebrow">WORSHIP &amp; FELLOWSHIP</p>
-        <h2 id="worship-heading">예배 및 모임 안내</h2>
-
-        <div class="table-wrap">
-          <table class="worship-table">
-            <thead>
-              <tr>
-                <th>구분</th>
-                <th>시간</th>
-                <th>장소</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>주일1부예배</strong></td>
-                <td>오전 11:00</td>
-                <td>광교채플(영어통역)</td>
-              </tr>
-              <tr>
-                <td><strong>주일2부예배</strong></td>
-                <td>오후 2:30</td>
-                <td>광교채플</td>
-              </tr>
-              <tr>
-                <td><strong>수요새벽기도</strong></td>
-                <td>오전 5:00</td>
-                <td>ZOOM (주기도문&amp;방언)</td>
-              </tr>
-              <tr>
-                <td><strong>수요예배</strong></td>
-                <td>저녁 8:00</td>
-                <td><a href="https://www.youtube.com/@cubbypark" target="_blank" rel="noopener noreferrer">유튜브 링크</a></td>
-              </tr>
-              <tr>
-                <td><strong>화/목기도</strong></td>
-                <td>저녁 9:00</td>
-                <td>ZOOM (중보기도)</td>
-              </tr>
-              <tr>
-                <td><strong>저서모임A</strong></td>
-                <td>토요 10:00</td>
-                <td>장충JNM &amp; <a href="https://www.youtube.com/@cubbypark" target="_blank" rel="noopener noreferrer">유튜브</a></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 설교영상 -->
-    <section id="sermons" class="section" aria-labelledby="sermons-heading">
-      <div class="container">
-        <p class="eyebrow">SERMONS</p>
-        <h2 id="sermons-heading">설교영상</h2>
-        <p class="section-lead">주일 설교와 말씀·모임 영상을 공식 유튜브 채널에서 바로 시청하실 수 있습니다.</p>
-
-        <div class="sermon-banner">
-          <div>
-            <h3>예수내구주교회 유튜브 채널 (@cubbypark)</h3>
-            <p>설교 영상, 수요예배 및 저서모임 영상을 채널에서 확인하세요.</p>
-          </div>
-          <a class="btn btn-primary" href="https://www.youtube.com/@cubbypark" target="_blank" rel="noopener noreferrer">
-            유튜브 채널 바로가기
-          </a>
-        </div>
-
-        <div class="cards-grid-2">
-          <a class="link-card" href="https://www.youtube.com/@cubbypark" target="_blank" rel="noopener noreferrer">
-            <span class="tag">주일예배</span>
-            <h3>주일1부·2부 설교 영상</h3>
-            <p>유튜브 채널로 이동해 최근 주일 말씀 영상을 시청합니다.</p>
-          </a>
-          <a class="link-card" href="https://www.youtube.com/@cubbypark" target="_blank" rel="noopener noreferrer">
-            <span class="tag">모임·특강</span>
-            <h3>수요예배 및 저서모임A 영상</h3>
-            <p>유튜브 채널로 이동해 말씀과 모임 영상을 확인합니다.</p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 주보·공지 (주보 클릭 시 목사님 블로그로 이동) -->
-    <section id="bulletin" class="section section-alt" aria-labelledby="bulletin-heading">
-      <div class="container">
-        <p class="eyebrow">BULLETIN &amp; NEWS</p>
-        <h2 id="bulletin-heading">주보·공지</h2>
-        <p class="section-lead">주보를 누르시면 담임목사님 블로그로 이동합니다.</p>
-
-        <div class="cards-grid-2">
-          <a class="link-card bulletin-card" href="https://blog.naver.com/ruras" target="_blank" rel="noopener noreferrer">
-            <span class="tag">주보</span>
-            <h3>예수내구주교회 주보 보기</h3>
-            <p>박한상 목사님 블로그(blog.naver.com/ruras)에서 최신 주보를 확인하세요.</p>
-          </a>
-          <div class="info-card">
-            <span class="tag">안내</span>
-            <h3>예배 및 모임 참여 문의</h3>
-            <p>ZOOM 링크 및 현장 참석 안내는 대표전화 <a href="tel:0506-901-1111">0506-901-1111</a> 또는 이메일로 문의해 주세요.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 헌금계좌 & 섬기는 이 -->
-    <section id="offering" class="section" aria-labelledby="offering-heading">
-      <div class="container cards-grid-2">
-        <div class="info-card">
-          <p class="eyebrow">OFFERING</p>
-          <h2 id="offering-heading">헌금계좌</h2>
-          <p class="account-number">우리은행 <strong>1005-704-722624</strong></p>
-          <p class="account-holder">예금주: 예수내구주교회</p>
-          <button type="button" class="btn btn-outline btn-sm" data-copy="1005-704-722624" data-toast="계좌번호가 복사되었습니다.">
-            계좌번호 복사
-          </button>
-        </div>
-
-        <div class="info-card">
-          <p class="eyebrow">MINISTRY</p>
-          <h2>섬기는 이</h2>
-          <p class="pastor-name"><strong>박한상 목사</strong></p>
-          <p>이메일: <a href="mailto:parkhansang@gmail.com">parkhansang@gmail.com</a></p>
-          <p>블로그: <a href="https://blog.naver.com/ruras" target="_blank" rel="noopener noreferrer">https://blog.naver.com/ruras</a></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 자주 묻는 질문 -->
-    <section id="faq" class="section section-alt" aria-labelledby="faq-heading">
-      <div class="container">
-        <p class="eyebrow">FAQ</p>
-        <h2 id="faq-heading">자주 묻는 질문</h2>
-
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary>처음 방문할 때 미리 연락하거나 준비할 것이 있나요?</summary>
-            <p>별도의 준비물 없이 편한 마음으로 오시면 됩니다. 처음 방문하시는 경우 0506-901-1111로 문의하시면 친절히 안내해 드립니다.</p>
-          </details>
-          <details class="faq-item">
-            <summary>건물 위치와 806호 찾는 법을 알고 싶습니다.</summary>
-            <p>광교역 1번 출구 정면의 <strong>스타벅스 건물 8층</strong>에 위치해 있습니다. 네비게이션에서 <strong>대학로47</strong>를 치면 됩니다.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- 오시는 길 -->
-    <section id="directions" class="section" aria-labelledby="directions-heading">
-      <div class="container">
-        <p class="eyebrow">DIRECTIONS</p>
-        <h2 id="directions-heading">오시는 길</h2>
-
-        <div class="directions-grid">
-          <div class="info-card">
-            <h3>오시는 길 안내</h3>
-            <p>
-              광교역 1번 출구 정면의 <strong>스타벅스 건물 8층</strong>에 위치해 있습니다.
-              네비게이션에서 <strong>대학로47</strong>를 치면 됩니다.
-            </p>
-            <ul class="addr-list">
-              <li>
-                <span>도로명: 경기 수원시 영통구 대학로 47 806호 (16225)</span>
-                <button type="button" class="btn-mini" data-copy="경기 수원시 영통구 대학로 47 806호 (16225)" data-toast="도로명 주소가 복사되었습니다.">복사</button>
-              </li>
-              <li>
-                <span>지번: 경기 수원시 영통구 이의동 1257</span>
-                <button type="button" class="btn-mini" data-copy="경기 수원시 영통구 이의동 1257" data-toast="지번 주소가 복사되었습니다.">복사</button>
-              </li>
-            </ul>
-            <div class="map-links">
-              <a class="btn btn-outline btn-sm" href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0+%EC%88%98%EC%9B%90%EC%8B%9C+%EC%98%81%ED%86%B5%EA%B5%AC+%EB%8C%80%ED%95%99%EB%A1%9C+47" target="_blank" rel="noopener noreferrer">카카오맵</a>
-              <a class="btn btn-outline btn-sm" href="https://map.naver.com/v5/search/%EC%98%81%ED%86%B5%EA%B5%AC%20%EB%8C%80%ED%95%99%EB%A1%9C47" target="_blank" rel="noopener noreferrer">네이버지도</a>
-
-          <div class="info-card">
-            <h3>주차 안내</h3>
-            <p>
-              주차장 입구는 건물 뒤편에 있습니다. 인터폰으로 경비실을 호출한 뒤, 밝고 상냥한 목소리로 "안녕하세요, 8층 교회에 왔습니다."라고 말씀해 주시면 차단기가 열립니다. 주일에는 무료로 주차하실 수 있습니다.
-            </p>
-            <p class="tel-line">문의: <a href="tel:0506-901-1111">0506-901-1111</a></p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>예수내구주교회</strong>
-        <p>CHURCH OF JESUS, MY LORD AND SAVIOR</p>
-        <p>경기 수원시 영통구 대학로 47 806호 (16225) · 0506-901-1111</p>
-        <p>박한상 목사 · <a href="mailto:parkhansang@gmail.com">parkhansang@gmail.com</a> · <a href="https://blog.naver.com/ruras" target="_blank" rel="noopener noreferrer">블로그</a> · <a href="https://www.youtube.com/@cubbypark" target="_blank" rel="noopener noreferrer">유튜브</a></p>
-      </div>
-      <div class="footer-right">
-        <p>© 2026 예수내구주교회. All rights reserved.</p>
-        <a href="#top">맨 위로</a>
-      </div>
-    </div>
-  </footer>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
+      if ("IntersectionObserver" in window && section && btn) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting || window.scrollY > 180) {
+                btn.classList.add("is-visible");
+              }
+            });
+          },
+          { threshold: 0.15 }
+        );
+        observer.observe(section);
+      } else if (btn) {
+        btn.classList.add("is-visible");
+      }
+    })();
+  </script>
 </body>
 </html>
