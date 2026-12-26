@@ -15,18 +15,18 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: #12161d;
+      background: #141923;
       color: #ffffff;
       font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
       scroll-behavior: smooth;
     }
 
-    /* 1. 첫 화면: 인트로 사진만 전체화면 (글씨 겹침 없음) */
+    /* 1. 첫 화면: 인트로 사진 + 하단 그라데이션 연결 */
     .intro-photo-section {
       position: relative;
       width: 100%;
       min-height: 100dvh;
-      background: #0d1015;
+      background: #141923;
       overflow: hidden;
     }
 
@@ -38,27 +38,46 @@
       object-position: center;
     }
 
+    .intro-photo-section::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 30vh;
+      background: linear-gradient(
+        to bottom,
+        rgba(20, 25, 35, 0) 0%,
+        rgba(20, 25, 35, 0.55) 55%,
+        #141923 100%
+      );
+      pointer-events: none;
+    }
+
     .scroll-hint {
       position: absolute;
       left: 50%;
       bottom: 28px;
+      z-index: 2;
       transform: translateX(-50%);
       padding: 8px 16px;
       border-radius: 999px;
       background: rgba(0, 0, 0, 0.45);
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 255, 255, 0.92);
       font-size: 0.85rem;
       letter-spacing: 0.04em;
       pointer-events: none;
+      white-space: nowrap;
     }
 
-    /* 2. 스크롤 후 등장하는 인사말 + 버튼 영역 (사진과 분리됨) */
+    /* 2. 스크롤 후 등장하는 인사말 + 버튼 영역 (경계선 제거로 자연스러운 연결) */
     .welcome-section {
+      position: relative;
       width: 100%;
       min-height: 75dvh;
-      padding: 96px 24px 112px;
+      margin-top: -2px;
+      padding: 72px 24px 112px;
       background: #141923;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
       justify-content: center;
