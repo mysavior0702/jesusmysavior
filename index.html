@@ -6,7 +6,7 @@
   <title>예수내구주교회 | CHURCH OF JESUS, MY LORD AND SAVIOR</title>
   <meta property="og:title" content="예수내구주교회" />
   <meta property="og:description" content="예수를 나의 구주로 고백하고, 하나님의 영원한 의도에 참여하는 교회" />
-  <meta property="og:image" content="https://mysavior0702.github.io/jesusmysavior/INTRO%20JESUS.png" />
+  <meta property="og:image" content="https://jesusmylordandsavior.org/INTRO%20JESUS.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -15,201 +15,172 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: #14171c;
+      background: #12161d;
       color: #ffffff;
       font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
-      overflow-x: hidden;
+      scroll-behavior: smooth;
     }
 
-    .landing-bg {
-      position: fixed;
-      inset: 0;
+    /* 1. 첫 화면: 인트로 사진만 전체화면 (글씨 겹침 없음) */
+    .intro-photo-section {
+      position: relative;
       width: 100%;
-      height: 100%;
+      min-height: 100dvh;
+      background: #0d1015;
+      overflow: hidden;
+    }
+
+    .intro-photo {
+      display: block;
+      width: 100%;
+      height: 100dvh;
       object-fit: cover;
       object-position: center;
-      z-index: 0;
     }
 
-    .landing-scrim {
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        rgba(0, 0, 0, 0.25) 0%,
-        rgba(0, 0, 0, 0.42) 55%,
-        rgba(0, 0, 0, 0.68) 100%
-      );
-      z-index: 1;
+    .scroll-hint {
+      position: absolute;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%);
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.45);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
       pointer-events: none;
     }
 
-    .hero-greeting {
-      position: relative;
-      z-index: 2;
-      min-height: 100dvh;
+    /* 2. 스크롤 후 등장하는 인사말 + 버튼 영역 (사진과 분리됨) */
+    .welcome-section {
+      width: 100%;
+      min-height: 75dvh;
+      padding: 96px 24px 112px;
+      background: #141923;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 48px 24px 104px;
     }
 
-    .greeting-wrap {
+    .welcome-inner {
       max-width: 680px;
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .welcome-inner.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .greeting-kicker {
-      margin: 0 0 12px;
+      margin: 0 0 14px;
       font-size: 0.78rem;
       font-weight: 500;
       letter-spacing: 0.16em;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.68);
     }
 
     .greeting-title {
       margin: 0;
-      font-size: clamp(1.3rem, 3vw, 2rem);
-      font-weight: 500;
-      line-height: 1.65;
+      font-size: clamp(1.4rem, 3vw, 2.05rem);
+      font-weight: 600;
+      line-height: 1.45;
       letter-spacing: -0.02em;
       color: #ffffff;
     }
-.greeting-sub {
-  margin: 10px 0 0;
-  font-size: clamp(0.95rem, 1.8vw, 1.15rem);
-  font-weight: 400;
-  line-height: 1.65;
-  letter-spacing: -0.01em;
-  color: rgba(255, 255, 255, 0.9);
-}
-.greeting-church {
-  margin: 16px 0 0;
-  font-size: clamp(1.3rem, 3vw, 2rem);
-  font-weight: 600;
-  line-height: 1.45;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-}
+
+    .greeting-sub {
+      margin: 14px 0 0;
+      font-size: clamp(0.98rem, 1.8vw, 1.15rem);
+      font-weight: 400;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
     .greeting-church {
-      margin: 16px 0 0;
-      font-size: 0.98rem;
-      font-weight: 400;
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    .scroll-cue {
-      position: fixed;
-      left: 50%;
-      bottom: 28px;
-      transform: translateX(-50%);
-      z-index: 3;
-      font-size: 0.82rem;
-      font-weight: 400;
-      letter-spacing: 0.06em;
-      color: rgba(255, 255, 255, 0.82);
-      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
-      transition: opacity 0.3s ease;
-    }
-    .scroll-cue.is-hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .enter-section {
-      position: relative;
-      z-index: 2;
-      min-height: 48vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 56px 24px 96px;
+      margin: 18px 0 0;
+      font-size: clamp(1.4rem, 3vw, 2.05rem);
+      font-weight: 600;
+      line-height: 1.45;
+      letter-spacing: -0.02em;
+      color: #ffffff;
     }
 
     .enter-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 14px 28px;
+      margin-top: 36px;
+      padding: 15px 32px;
       border-radius: 999px;
       background: #ffffff;
-      color: #14171c;
+      color: #141923;
       text-decoration: none;
-      font-size: 0.98rem;
-      font-weight: 600;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-      opacity: 0;
-      transform: translateY(18px);
-      pointer-events: none;
-      transition: opacity 0.45s ease, transform 0.45s ease, background-color 0.2s ease;
-    }
-
-    .enter-btn.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
+      font-size: 1rem;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
     .enter-btn:hover {
-      background: #f2efe9;
+      background: #f0ece4;
+      transform: translateY(-2px);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .enter-btn, .scroll-cue { transition: none; }
+      html { scroll-behavior: auto; }
+      .welcome-inner, .enter-btn { transition: none; opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
-  <img src="./INTRO%20JESUS.png" alt="예수내구주교회 인트로 이미지" class="landing-bg" />
-  <div class="landing-scrim" aria-hidden="true"></div>
-
-  <section class="hero-greeting" aria-label="환영 인사말">
-    <div class="greeting-wrap">
-      <p class="greeting-kicker">CHURCH OF JESUS, MY LORD AND SAVIOR</p>
-    <h1 class="greeting-title">환영합니다.</h1>
-<p class="greeting-sub">
-  예수를 나의 구주로 고백하고,<br />
-  하나님의 영원한 의도에 참여하는 교회
-</p>
-<p class="greeting-church">예수내구주교회 입니다.</p>
-    </div>
+  <section class="intro-photo-section" aria-label="인트로 화면">
+    <img src="./INTRO%20JESUS.png" alt="예수내구주교회 인트로 이미지" class="intro-photo" />
+    <div class="scroll-hint">아래로 스크롤 ↓</div>
   </section>
 
-  <div id="scrollCue" class="scroll-cue" aria-hidden="true">아래로 스크롤 ↓</div>
+  <section id="welcomeSection" class="welcome-section" aria-label="환영 인사말 및 안내">
+    <div id="welcomeInner" class="welcome-inner">
+      <p class="greeting-kicker">CHURCH OF JESUS, MY LORD AND SAVIOR</p>
+      <h1 class="greeting-title">환영합니다.</h1>
+      <p class="greeting-sub">
+        예수를 나의 구주로 고백하고,<br />
+        하나님의 영원한 의도에 참여하는 교회
+      </p>
+      <p class="greeting-church">예수내구주교회 입니다.</p>
 
-  <section id="enterSection" class="enter-section" aria-label="교회 홈페이지 입장">
-    <a id="enterBtn" class="enter-btn" href="./home.html">
-      예수내구주교회 안내 →
-    </a>
+      <a class="enter-btn" href="./home.html">
+        예수내구주교회 안내 →
+      </a>
+    </div>
   </section>
 
   <script>
     (function () {
-      const btn = document.getElementById("enterBtn");
-      const cue = document.getElementById("scrollCue");
-      const section = document.getElementById("enterSection");
+      const target = document.getElementById("welcomeInner");
+      const section = document.getElementById("welcomeSection");
+      if (!target || !section) return;
 
-      function onScroll() {
-        const y = window.scrollY || window.pageYOffset || 0;
-        if (cue) cue.classList.toggle("is-hidden", y > 110);
-        if (btn && y > 220) btn.classList.add("is-visible");
-      }
-
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
-
-      if ("IntersectionObserver" in window && section && btn) {
+      if ("IntersectionObserver" in window) {
         const io = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
-              if (entry.isIntersecting) btn.classList.add("is-visible");
+              if (entry.isIntersecting) {
+                target.classList.add("is-visible");
+                io.disconnect();
+              }
             });
           },
           { threshold: 0.15 }
         );
         io.observe(section);
+      } else {
+        target.classList.add("is-visible");
       }
     })();
   </script>
